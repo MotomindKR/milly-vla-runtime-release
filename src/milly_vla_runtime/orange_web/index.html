@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>주황 블록을 상자에 넣기 · Milly</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <strong class="brand">
+        <img src="/assets/motomind_logo.png" width="560" height="130" alt="Motomind">
+        <span>Milly <span>Inference</span></span>
+      </strong>
+      <span id="state" role="status">연결 중</span>
+      <button id="stop">정지 <kbd>Esc</kbd></button>
+    </div>
+  </header>
+  <main>
+    <div class="title">
+      <h1>주황 블록을 상자에 넣기</h1>
+      <span id="mode"></span>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="grid">
+      <section id="cameras">
+        <div class="row">
+          <h2><span>01</span>카메라</h2>
+          <button id="camera-refresh" hidden>장치 새로고침</button>
+        </div>
+        <p id="camera-message" role="status"></p>
+        <div class="pair" id="editor" hidden>
+          <label>BASE · 작업대<select id="base" disabled></select></label>
+          <label>GRIPPER · 손목<select id="gripper" disabled></select></label>
+        </div>
+        <div class="pair" id="images">
+          <figure id="top-frame">
+            <img id="top" alt="작업대 영상" hidden>
+            <figcaption>BASE · 작업대</figcaption>
+          </figure>
+          <figure id="wrist-frame">
+            <img id="wrist" alt="손목 영상" hidden>
+            <figcaption>GRIPPER · 손목</figcaption>
+          </figure>
+        </div>
+        <div class="row actions" id="camera-actions" hidden>
+          <button id="swap" disabled>역할 바꾸기</button>
+          <button id="preview" disabled>미리보기</button>
+          <button id="apply" class="primary" disabled>이대로 사용</button>
+        </div>
+        <dl>
+          <div><dt>실행 시간</dt><dd id="elapsed">0 s</dd></div>
+          <div><dt>추론 응답</dt><dd id="latency">—</dd></div>
+          <div><dt>동작 수</dt><dd id="steps">0</dd></div>
+        </dl>
+        <details>
+          <summary>관절 위치 확인 (rad)</summary>
+          <table>
+            <thead><tr><th>관절</th><th>실측</th><th>목표</th></tr></thead>
+            <tbody id="joints"></tbody>
+          </table>
+        </details>
+      </section>
+      <section>
+        <div class="row">
+          <h2><span>02</span>모델</h2>
+          <button id="refresh" disabled>새로고침</button>
+        </div>
+        <label>프로젝트 폴더<select id="project" disabled></select></label>
+        <label>체크포인트<select id="checkpoint" disabled></select></label>
+        <p id="task" lang="en"></p>
+        <p id="empty" hidden>받은 프로젝트 폴더를 <code>projects/</code>에 넣은 뒤 새로고침하세요.</p>
+        <p id="empty-steps" hidden>이 폴더에 선택할 체크포인트가 없습니다. 파일을 확인한 뒤 새로고침하세요.</p>
+        <button class="primary wide" id="prepare" disabled>모델 준비</button>
+      </section>
+      <section>
+        <h2><span>03</span>실행</h2>
+        <label><input type="checkbox" id="shadow" checked disabled>사전 테스트 (카메라·추론 응답 확인)</label>
+        <p id="note" role="status"></p>
+        <button id="start" class="primary wide" disabled>사전 테스트 시작</button>
+        <button id="zero" class="wide" title="팔을 Zero 자세로 이동하고 그리퍼를 완전히 엽니다." hidden disabled>Zero position 이동</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

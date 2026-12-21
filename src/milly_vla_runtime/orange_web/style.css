@@ -1,0 +1,81 @@
+:root {
+  font: 15px/1.55 system-ui, sans-serif;
+  color: #192333;
+  background: #f3f5f7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, figure, p, dd, dl { margin: 0 }
+header { background: white; border-bottom: 1px solid #dde3e8; position: sticky; top: 0; z-index: 1 }
+.bar, main { max-width: 1180px; margin: auto; padding: 0 28px }
+.bar, .brand, .title, .row, h2 { display: flex; align-items: center; gap: 10px }
+.bar { min-height: 72px }
+.brand { gap: 14px; font-size: 21px; letter-spacing: -.04em; white-space: nowrap }
+.brand img { width: 132px; height: auto; margin-left: -4px }
+.brand > span { border-left: 1px solid #d5dce4; padding-left: 18px; line-height: 1.1 }
+.brand span span { color: #5b6778; font-size: 15px; font-weight: 500; margin-left: 4px }
+#state { margin-left: auto; font-weight: 650; padding: 5px 12px; border-radius: 6px; background: #edf1f5 }
+#state.running, #state.zeroing, #state.zero_hold { color: #974000; background: #ffead5 }
+#state.shadow { color: #106151; background: #dcf7ee }
+.title, .row { justify-content: space-between; flex-wrap: wrap }
+.title { padding: 28px 0 22px }
+h1 { font-size: clamp(22px, 3vw, 30px); line-height: 1.3; letter-spacing: -.05em }
+h2 { font-size: 18px; letter-spacing: -.035em }
+h2 span { font-size: 14px; color: #bc4c0c; letter-spacing: .03em }
+.grid { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(336px, 1fr); gap: 18px; padding-bottom: 44px }
+section { min-width: 0; background: white; border: 1px solid #dfe4ea; border-radius: 14px; padding: 22px }
+#cameras { grid-row: span 2 }
+label, p, .pair, .actions, .wide, details { display: block; margin-top: 14px }
+label { font-weight: 600 }
+p, #mode, dt, summary { color: #536176; font-size: 14px }
+input { accent-color: #173f36; margin: 0 9px 0 0; vertical-align: -3px; width: 18px; height: 18px }
+button, select { color: inherit; background: white; border: 1px solid #ced6df; font: inherit; border-radius: 8px; padding: 8px 14px; cursor: pointer }
+select { width: 100%; margin-top: 6px; padding: 10px 8px; font-size: 14px; font-weight: 450; text-overflow: ellipsis }
+button { font-weight: 650; font-size: 14px; transition: filter .12s }
+button:hover:not(:disabled) { filter: brightness(.94) }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #1888f2; outline-offset: 3px }
+.primary { background: #202f41; color: white; border-color: transparent }
+.wide { width: 100%; min-height: 44px; font-size: 16px }
+#stop { color: white; background: #bf2928; border: none; font-size: 16px; margin-left: 6px; padding: 10px 20px }
+#stop::before { content: ""; display: inline-block; width: 11px; height: 11px; background: currentColor; margin-right: 9px; border-radius: 2px }
+kbd { font: 13px system-ui; margin-left: 8px; border: 1px solid #ffffff88; border-radius: 4px; padding: 1px 5px }
+.warning { color: #873707; background: #fff2e5; padding: 12px; border-radius: 8px }
+#start.motion:enabled { background: #b3480f }
+#error { color: #9a1a23; background: #ffe7e8; margin: 0 0 16px; padding: 12px; border-radius: 8px }
+:disabled { cursor: not-allowed }
+button:disabled, select:disabled { background: #eef1f5; color: #667384; border-color: transparent }
+.pair { display: flex; gap: 14px; justify-content: center }
+.pair > * { flex: 1; min-width: 0; margin: 0 }
+figure { background: #172332; position: relative; aspect-ratio: 4/3; border-radius: 9px; overflow: hidden; max-width: 420px; margin-inline: auto }
+figure:has(img[hidden])::after { content: "영상 대기 중"; position: absolute; inset: 0; display: grid; place-items: center; color: #b5c0cb; font-size: 14px }
+figure img { width: 100%; height: 100%; object-fit: contain; display: block }
+figcaption { position: absolute; left: 10px; top: 10px; background: #101923d4; color: #fff; font-size: 12px; padding: 4px 8px; border-radius: 5px }
+.actions { display: flex; justify-content: flex-end }
+#swap { margin-right: auto }
+dl { display: flex; border-block: 1px solid #e1e6ec; padding-block: 16px; margin-top: 24px }
+dl div { flex: 1; text-align: center }
+dl div + div { border-left: 1px solid #e1e6ec }
+dd { margin-top: 4px; font-size: 20px; font-weight: 650 }
+summary { cursor: pointer }
+table { width: 100%; text-align: right; margin-top: 8px; font-size: 14px }
+tr > :first-child { text-align: left }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr }
+  .bar, main { padding-inline: 16px }
+  section { padding: 16px }
+}
+@media (max-width: 550px) {
+  kbd { display: none }
+  .brand { flex-direction: column; align-items: flex-start; font-size: 15px; gap: 2px }
+  .brand img { width: 100px; margin-left: -3px }
+  .brand > span { border: 0; padding: 0 }
+  .brand span span { font-size: 12px; margin-left: 0 }
+  #state { font-size: 13px; padding: 4px 6px; text-align: center }
+  #stop { flex-shrink: 0; margin-left: 0 }
+  button, #stop { padding: 9px }
+  #images { flex-direction: column }
+  #images figure { width: 100%; flex: auto; align-self: center }
+}

@@ -1,0 +1,15 @@
+aiohttp>=3.12,<4
+numpy==2.2.6
+pillow>=11,<13
+av==15.1.0
+PyYAML>=6,<7
+safetensors>=0.5,<1
+sentencepiece>=0.2,<1
+ml-dtypes>=0.5,<1
+einops>=0.8,<1
+transformers==5.5.4
+pybind11>=2.13,<4
+cmake>=3.24,<4
+setuptools>=64,<81
+wheel
+packaging>=24.2
